@@ -242,13 +242,7 @@ public class omok extends Application {
 
     // 24. 3D 게임 시작 버튼 클릭 메서드 (자바에서는 메소드 이름을 숫자로 시작할 수 없다.)
     private void game3DstartButton() {
-        showMessage(
-                "3D 오목",
-                "3D 게임 시작",
-                "2인 대전 모드를 선택했습니다."
-        );
-
-        // 추후 3D 게임 화면 연결
+        new beginner.OmokApp().start(window);
     }
 
     // 25. AI전 게임 시작 버튼 클릭 메서드
@@ -299,14 +293,7 @@ public class omok extends Application {
 
     // 27. 전적 확인 버튼 클릭 메서드
     private void openHistoryButton() {
-        showMessage(
-                "전적 확인",
-                "아직 저장된 전적이 없습니다.",
-                "게임 전적 저장 기능을 연결하면 "
-                + "승리·패배 기록을 표시합니다."
-        );
-
-        // 추후 전적 확인 화면 연결
+        beginner.RecodeWindow.open(window);
     }
 
     // 공통 알림창 메서드

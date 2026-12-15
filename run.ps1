@@ -1,11 +1,15 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$JavaFxLib,
+    [string]$MySqlConnectorJar,
     [switch]$CompileOnly
 )
 $ErrorActionPreference = 'Stop'
 if (-not (Test-Path -LiteralPath (Join-Path $JavaFxLib 'javafx.controls.jar'))) {
     throw 'JavaFxLib에 JavaFX SDK의 lib 폴더 경로를 지정하세요.'
+}
+if ($MySqlConnectorJar -and -not (Test-Path -LiteralPath $MySqlConnectorJar)) {
+    throw 'MySqlConnectorJar에 MySQL Connector/J JAR 파일 경로를 지정하세요.'
 }
 $sourceRoot = Join-Path $PSScriptRoot 'src'
 $outputRoot = Join-Path $PSScriptRoot 'bin'
@@ -21,6 +25,10 @@ Get-ChildItem -LiteralPath $sourceRoot -Recurse -File | Where-Object { $_.Extens
     Copy-Item -LiteralPath $_.FullName -Destination $destination -Force
 }
 if (-not $CompileOnly) {
-    & java --enable-native-access=javafx.graphics,javafx.media --module-path "$JavaFxLib;$outputRoot" -m omokgame/omokgame.omok
+    if ($MySqlConnectorJar) {
+        & java --class-path $MySqlConnectorJar --enable-native-access=javafx.graphics,javafx.media --module-path "$JavaFxLib;$outputRoot" -m omokgame/omokgame.omok
+    } else {
+        & java --enable-native-access=javafx.graphics,javafx.media --module-path "$JavaFxLib;$outputRoot" -m omokgame/omokgame.omok
+    }
     if ($LASTEXITCODE -ne 0) { throw 'JavaFX 실행에 실패했습니다.' }
 }

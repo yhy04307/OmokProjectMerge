@@ -53,12 +53,23 @@ IntelliJ에서는 내려받은 폴더를 열고 Project SDK를 JDK 25로 지정�
 
 ## 구현 범위
 
-- `src/omokgame/omok.java`: 레이아웃, 버튼 스타일과 이벤트.
-- `src/module-info.java`: JavaFX 모듈 설정.
-- 시작 시 돌 착수 인트로, 보통/어려움 난이도 선택창, 효과음, 볼륨/음소거 및 다크 모드를 제공합니다.
-- 실제 3D 게임과 AI는 아직 구현 전입니다. `game3DstartButton()`과 `AIGamestartButton()`에 게임 화면을 연결하면 됩니다.
-- 전적 확인은 저장 기능을 연결하기 전의 빈 상태 안내입니다.
-- 종료 버튼과 창 닫기는 확인 후 프로그램을 종료합니다.
+- `src/omokgame/omok.java`: 메인 메뉴와 화면 전환을 담당합니다.
+- `src/beginner/OmokApp.java`, `BoardView.java`, `OmokGame.java`: 3D 2인 오목 화면과 규칙을 담당합니다.
+- `src/beginner/RecodeWindow.java`: 저장된 전적을 검색하고 표시합니다.
+- 메인 메뉴의 **함께 시작하기**는 같은 창에서 3D 오목으로 이동하고, 게임 화면의 **메인 메뉴**로 돌아올 수 있습니다.
+- 메인 메뉴와 게임 화면의 **전적** 버튼은 같은 전적 화면을 엽니다.
+- 전적 저장과 조회에는 MySQL Connector/J, `OMOK_DB_USER`, `OMOK_DB_PASSWORD` 환경 변수, 그리고 데이터베이스 테이블 설정이 필요합니다. 연결 설정이 없으면 전적 화면은 열리지만 DB 오류 안내가 표시됩니다.
+- `AIGamestartButton()`은 난이도 선택 화면만 연결되어 있습니다. AI 대전 로직은 아직 구현되지 않았습니다.
+
+통합 프로젝트를 실행할 때는 기존 JavaFX SDK 경로를 전달합니다. 전적 DB를 사용할 경우 MySQL Connector/J JAR 경로도 전달하고, DB 사용자명과 비밀번호를 환경 변수로 설정합니다.
+
+```powershell
+$env:OMOK_DB_USER = "your-db-user"
+$env:OMOK_DB_PASSWORD = "your-db-password"
+./run.ps1 -JavaFxLib "C:\path\to\javafx-sdk\lib" -MySqlConnectorJar "C:\path\to\mysql-connector-j.jar"
+```
+
+DB가 필요 없는 실행은 `-MySqlConnectorJar`를 생략할 수 있습니다. 이 경우 게임은 실행되며 전적 화면에 DB 연결 안내가 표시됩니다.
 
 ## 효과음 사용
 
